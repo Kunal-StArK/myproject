@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+</head>
+<body>
+    <h1 style="color: pink; background-color: brown;">Welcome to my html rander page</h1>
+    <h4>this is first page for Django</h4>
+
+    <div>
+        <h2>{{p}}</h2>
+        <h3>{{p1}}</h3>
+    </div>
+
+    {%for n in p1%}
+    <div>
+         {{forloop.last}}. {{n}}
+    </div>
+    {%endfor%}
+    
+    <table border="1" cellpadding ="10" style="background-color: aqua; border-color: brown; border-width: 1vmin;">
+        <tr>
+            <th>Name</th>
+            <th>Phone Number</th>
+        </tr>
+        {%for d in student_detail%}
+            <tr>
+                <td>{{d.name}}</td>
+                <td>{{d.phone}}</td>
+            
+            </tr>
+        {% endfor %}
+    </table>
+
+      {% if number|length > 0 %}
+
+            {%for n in number %}           <!-- for loop start -->
+                {% if n < 60 %}                   <!-- if  start -->
+                    <div>{{n}}</div>
+                {%endif%}                         <!-- if  end -->
+            {% endfor %}                   <!-- for loop end -->
+
+    {% else %}
+        no data found
+    {%endif%}    
+
+
+
+</body>
+</html>
